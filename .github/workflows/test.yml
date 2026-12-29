@@ -19,3 +19,13 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+        env:
+          SOUNDCHECK_SAMPLE_DIR: ${{ runner.temp }}/floe-example
+      - name: Save sample report and phone and desktop previews
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: Soundcheck-Floe
+          path: ${{ runner.temp }}/floe-example/
+          if-no-files-found: error
+          retention-days: 30

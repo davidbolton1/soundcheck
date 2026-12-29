@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" role="img" aria-labelledby="title desc">
+<title id="title">Floe quote approval rehearsal</title>
+<desc id="desc">After signing in and verifying an $84,000 renewal, the finance API returned 503. The final quote remains unchecked. Show the saved approval from an earlier run.</desc>
+<rect width="1200" height="416" rx="24" fill="#121619"/>
+<g font-family="system-ui, sans-serif" fill="#f3f4ed">
+<text x="52" y="56" font-size="17" letter-spacing="2.5" font-family="monospace" fill="#ffcf71">SOUNDCHECK   /   FLOE DEMO</text>
+<text x="50" y="120" font-size="47" font-weight="600" letter-spacing="-1.6">Use a fallback at step 4</text>
+<text x="52" y="157" font-size="21" fill="#b7c3cb">POST /api/review returned 503. Expected 200.</text>
+<rect x="717" y="91" height="4" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="722" y="86" height="15" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="727" y="90" height="6" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="732" y="74" height="38" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="737" y="64" height="59" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="742" y="72" height="42" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="747" y="86" height="14" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="752" y="65" height="56" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="757" y="63" height="61" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="762" y="78" height="30" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="767" y="87" height="13" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="772" y="81" height="24" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="777" y="88" height="11" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="782" y="89" height="8" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="787" y="87" height="13" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="792" y="73" height="40" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="797" y="68" height="51" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="802" y="81" height="25" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="807" y="77" height="32" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="812" y="61" height="65" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="817" y="64" height="58" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="822" y="84" height="18" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="827" y="80" height="26" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="832" y="77" height="32" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="837" y="86" height="15" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="842" y="91" height="4" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="847" y="86" height="15" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="852" y="74" height="38" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="857" y="73" height="40" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="862" y="89" height="8" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="867" y="70" height="46" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="872" y="59" height="69" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="877" y="69" height="49" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="882" y="90" height="6" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="887" y="74" height="39" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="892" y="74" height="39" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="897" y="85" height="17" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="902" y="91" height="5" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="907" y="86" height="14" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="912" y="78" height="31" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="917" y="80" height="27" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="922" y="85" height="16" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="927" y="65" height="56" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="932" y="60" height="66" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="937" y="76" height="34" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="942" y="82" height="23" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="947" y="68" height="51" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="952" y="72" height="42" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="957" y="86" height="14" width="3" rx="1.5" fill="#a5ecc2"/>
+<rect x="962" y="89" height="8" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="967" y="89" height="9" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="972" y="82" height="23" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="977" y="86" height="14" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="982" y="79" height="28" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="987" y="63" height="60" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="992" y="65" height="57" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="997" y="85" height="16" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1002" y="73" height="40" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1007" y="64" height="59" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1012" y="73" height="40" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1017" y="90" height="7" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1022" y="85" height="16" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1027" y="91" height="5" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1032" y="86" height="15" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1037" y="91" height="4" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1042" y="75" height="36" width="3" rx="1.5" fill="#ff9684"/>
+<rect x="1047" y="64" height="58" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1052" y="71" height="44" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1057" y="88" height="11" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1062" y="66" height="55" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1067" y="62" height="62" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1072" y="77" height="33" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1077" y="87" height="12" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1082" y="81" height="24" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1087" y="87" height="12" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1092" y="89" height="8" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1097" y="88" height="11" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1102" y="74" height="38" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1107" y="68" height="51" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1112" y="79" height="28" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1117" y="79" height="29" width="3" rx="1.5" fill="#4e5a63"/>
+<rect x="1122" y="61" height="65" width="3" rx="1.5" fill="#4e5a63"/>
+<g transform="translate(52 200)">
+<rect width="206" height="5" rx="2.5" fill="#a5ecc2"/>
+<text y="39" fill="#f3f4ed" font-size="22">Open deal desk</text>
+<text y="67" fill="#a5ecc2" font-family="monospace" font-size="16">01  /  PASSED</text>
+</g>
+<g transform="translate(274 200)">
+<rect width="206" height="5" rx="2.5" fill="#a5ecc2"/>
+<text y="39" fill="#f3f4ed" font-size="22">Sign in</text>
+<text y="67" fill="#a5ecc2" font-family="monospace" font-size="16">02  /  PASSED</text>
+</g>
+<g transform="translate(496 200)">
+<rect width="206" height="5" rx="2.5" fill="#a5ecc2"/>
+<text y="39" fill="#f3f4ed" font-size="22">Verify $84,000</text>
+<text y="67" fill="#a5ecc2" font-family="monospace" font-size="16">03  /  PASSED</text>
+</g>
+<g transform="translate(718 200)">
+<rect width="206" height="5" rx="2.5" fill="#ff9684"/>
+<text y="39" fill="#f3f4ed" font-size="22">Finance approval</text>
+<text y="67" fill="#ff9684" font-family="monospace" font-size="16">04  /  HTTP 503</text>
+</g>
+<g transform="translate(940 200)">
+<rect width="206" height="5" rx="2.5" fill="#4e5a63"/>
+<text y="39" fill="#acb7c1" font-size="22">Final quote</text>
+<text y="67" fill="#acb7c1" font-family="monospace" font-size="16">05  /  UNCHECKED</text>
+</g>
+<rect x="52" y="304" width="1094" height="75" rx="11" fill="#30221f"/>
+<text x="76" y="350" font-size="20" font-weight="600" fill="#ffad9c">If the call starts now</text>
+<text x="302" y="350" font-size="20" fill="#f4e3de">Explain the 10% rule. Show the saved approval and label it as a previous run.</text>
+</g>
+</svg>

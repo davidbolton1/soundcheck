@@ -1,14 +1,16 @@
 # Soundcheck
 
+[![Rehearsal checks](https://github.com/davidbolton1/soundcheck/actions/workflows/test.yml/badge.svg)](https://github.com/davidbolton1/soundcheck/actions/workflows/test.yml)
+
 **Know where your demo will break before you share your screen.**
 
 Soundcheck runs your presentation in Chromium. It checks the signed-in role, the record you want to show, the response from an integration and the result your audience should see. If a step fails, it stops and gives you the exact action, a screenshot when available and a way to keep the conversation moving.
 
-> **Step 4 · Request finance approval**  
-> POST /api/review returned 503. The approved quote is still unchecked.  
-> Stay on the quote and explain the 10% rule. Switch to the saved approval and tell the audience it’s from an earlier run.
+![Three steps passed. Finance approval returned HTTP 503. The final quote is unchecked.](docs/finance-outage.svg)
 
 This is the finance outage in the included Floe practice demo. Everything in Floe runs on your machine. No external accounts, emails or real quotes.
+
+**See a real report.** Open the [latest successful run on main](https://github.com/davidbolton1/soundcheck/actions/workflows/test.yml?query=branch%3Amain+is%3Asuccess). Download the **Soundcheck-Floe** artifact, unzip it and open the HTML file in a browser. The archive includes phone and desktop previews. GitHub may ask you to sign in. Reports expire after 30 days.
 
 ## Try a finance outage
 
