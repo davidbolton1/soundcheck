@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Soundcheck · Rehearsal</title>
+<link rel="icon" href="data:,">
+<style>/*styles*/</style>
+</head>
+<body>
+<header><div class="frame line">
+  <strong class="logo"><svg viewBox="0 0 38 32" width="34" height="31" aria-hidden="true"><path d="M2 14v5m7-11v16M16 3v26m7-19v12m7-15v18m6-12v6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>Soundcheck</strong>
+  <small id="mode"></small>
+  <button id="download" hidden>↓ &nbsp; Save report</button>
+</div></header>
+<main class="frame">
+  <div class="line heading">
+    <div class="grow"><div id="eyebrow" class="label"></div><h1 id="title"></h1></div>
+    <div id="controls" class="line" hidden>
+      <select id="fault" aria-label="Sample scenario" hidden><option value="none">Healthy demo</option><option value="auth">Rejected login</option><option value="data">Missing renewal</option><option value="integration">Finance outage</option></select>
+      <button id="scheduleBtn">Schedule</button>
+      <button id="go" class="primary">▶ &nbsp; Rehearse</button>
+    </div>
+  </div>
+  <div id="notice" hidden role="alert"></div>
+  <div id="scheduled" class="line banner" hidden><span class="grow" id="when"></span><button id="cancel">Cancel</button></div>
+  <section class="signal" aria-label="Rehearsal result">
+    <div><div class="label" id="verdict" role="status"></div><h2 id="headline"></h2><div class="sub" id="detail"></div></div>
+    <div id="wave" aria-hidden="true"></div>
+  </section>
+  <div id="rescue" hidden></div>
+  <div class="grid">
+    <section>
+      <div class="line sectionHead"><h3>Run of show</h3><span id="tally" class="label"></span></div>
+      <div id="steps"></div>
+      <button id="present" hidden>Play saved walkthrough &nbsp; →</button>
+      <p id="captured" class="sub"></p>
+    </section>
+    <section>
+      <div class="line sectionHead"><h3 id="previewTitle">Stage monitor</h3><span id="compare" class="line"></span></div>
+      <div id="monitor"></div>
+      <div id="notes"></div>
+    </section>
+  </div>
+  <section id="history" hidden><h3>Recent rehearsals</h3><div id="runs"></div></section>
+  <footer>Soundcheck &nbsp; / &nbsp; Rehearsal notes and images may be sensitive. Review before sharing.</footer>
+</main>
+<dialog id="timing">
+  <form id="scheduleForm">
+    <h2>Before the call</h2>
+    <p>Keep this computer awake and Soundcheck running. You can close this tab.</p>
+    <label>Meeting time on this device<input id="meeting" type="datetime-local" required></label>
+    <label>Rehearse<select id="lead"><option value="5">5 minutes before</option><option value="15" selected>15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label>
+    <p id="warning" role="alert"></p>
+    <div class="line"><button type="button" id="dismiss">Cancel</button><button class="primary">Schedule rehearsal</button></div>
+  </form>
+</dialog>
+<dialog id="stage"><div class="line"><strong id="stageLabel"></strong><button id="close">Close ✕</button></div>
+  <img id="slide" alt="">
+  <div id="stageNav" class="line"><button id="prev" aria-label="Previous slide">←</button><span id="caption"></span><button id="next" aria-label="Next slide">→</button></div>
+</dialog>
+<script type="application/json" id="data">/*payload*/</script>
+<script>/*script*/</script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "name": "soundcheck-rehearsals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rehearse a customer demo in Chromium. Keep the last clean walkthrough in your pocket.",
+  "license": "MIT",
+  "bin": {
+    "soundcheck": "bin/soundcheck.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bin/soundcheck.cjs desk",
+    "demo": "node bin/soundcheck.cjs run",
+    "check": "node bin/soundcheck.cjs",
+    "test": "node --test test/*.test.cjs",
+    "browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "1.58.2"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Floe · Quote approval",
+  "baseURL": "$DEMO",
+  "timeout": 3500,
+  "steps": [
+    {
+      "name": "Open the deal desk",
+      "kind": "navigation",
+      "actions": [
+        {
+          "goto": "/"
+        },
+        {
+          "visible": "#signin"
+        }
+      ],
+      "cue": "Our rep needs a price exception to close a renewal today.",
+      "fallback": "Start with the renewal story and introduce the seller and finance reviewer. Show the saved walkthrough if you have one."
+    },
+    {
+      "name": "Sign in as the seller",
+      "kind": "auth",
+      "actions": [
+        {
+          "fill": "#email",
+          "value": "rae@floe.test"
+        },
+        {
+          "fill": "#pass",
+          "value": "demo-only"
+        },
+        {
+          "response": "/login",
+          "method": "POST",
+          "status": 303,
+          "click": "#signin"
+        },
+        {
+          "path": "/deals"
+        },
+        {
+          "text": "#seller",
+          "includes": "Rae Park"
+        }
+      ],
+      "cue": "Rae owns the renewal. She can request a discount but can’t approve one.",
+      "fallback": "Use a signed-in demo tab if available. Otherwise skip login and show the saved quote."
+    },
+    {
+      "name": "Verify the renewal",
+      "kind": "data",
+      "actions": [
+        {
+          "click": "#deal"
+        },
+        {
+          "text": "#account",
+          "includes": "Pacific Labs"
+        },
+        {
+          "text": "#amount",
+          "includes": "$84,000"
+        },
+        {
+          "visible": "#review"
+        }
+      ],
+      "cue": "The quote crosses our 10% discount threshold. Rae needs finance to sign off.",
+      "fallback": "Walk through the math on a slide. A 12.5% discount takes $96,000 down to $84,000."
+    },
+    {
+      "name": "Request finance approval",
+      "kind": "integration",
+      "actions": [
+        {
+          "response": "/api/review",
+          "method": "POST",
+          "status": 200,
+          "click": "#review"
+        },
+        {
+          "text": "#decision",
+          "includes": "Approved by Finance"
+        }
+      ],
+      "cue": "Rae gets a finance decision without leaving the deal.",
+      "fallback": "Stay on the quote and explain the 10% rule. Switch to the saved approval if available and tell the audience it’s from an earlier run."
+    },
+    {
+      "name": "Confirm the final quote",
+      "kind": "outcome",
+      "actions": [
+        {
+          "click": "#prepare"
+        },
+        {
+          "text": "#outcome",
+          "includes": "Ready to send"
+        },
+        {
+          "text": "#receipt",
+          "includes": "Q-1084"
+        },
+        {
+          "text": "#amount",
+          "includes": "$84,000"
+        }
+      ],
+      "cue": "The approved price is on the customer-ready quote. Nothing has been sent.",
+      "fallback": "Return to the approval result. Explain the handoff to the rep and show a saved copy of Q-1084 if available."
+    }
+  ]
+}

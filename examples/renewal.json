@@ -1,0 +1,91 @@
+{
+  "name": "Enterprise renewal · Sandbox",
+  "baseURL": "https://demo.example",
+  "session": "sales-sandbox",
+  "freshMinutes": 20,
+  "timeout": 10000,
+  "mask": [
+    "[data-customer-email]",
+    "[data-customer-id]"
+  ],
+  "steps": [
+    {
+      "name": "Confirm seller access",
+      "kind": "auth",
+      "actions": [
+        {
+          "goto": "/deals"
+        },
+        {
+          "text": "[data-testid=role]",
+          "includes": "Sales rep"
+        }
+      ],
+      "cue": "The seller sees only the deals they own.",
+      "fallback": "Use the saved seller view. Avoid showing the identity provider."
+    },
+    {
+      "name": "Find the renewal",
+      "kind": "data",
+      "actions": [
+        {
+          "fill": "#search",
+          "value": "Q-1084"
+        },
+        {
+          "press": "#search",
+          "key": "Enter"
+        },
+        {
+          "count": "[data-testid=deal]",
+          "min": 1
+        },
+        {
+          "click": "[data-quote=Q-1084]"
+        },
+        {
+          "text": "#amount",
+          "includes": "$84,000"
+        }
+      ],
+      "cue": "This renewal crosses the discount threshold.",
+      "fallback": "Explain the 12.5% discount on a slide with sample numbers."
+    },
+    {
+      "name": "Check finance status",
+      "kind": "integration",
+      "actions": [
+        {
+          "response": "/api/finance/status",
+          "method": "GET",
+          "click": "#refresh",
+          "status": 200
+        },
+        {
+          "text": "#decision",
+          "includes": "Approved"
+        }
+      ],
+      "cue": "Finance has already approved this discount.",
+      "fallback": "Stay on the deal and show an earlier approval from the saved walkthrough."
+    },
+    {
+      "name": "Verify the preview",
+      "kind": "outcome",
+      "actions": [
+        {
+          "click": "#preview"
+        },
+        {
+          "path": "/quotes/Q-1084/preview"
+        },
+        {
+          "text": "#total",
+          "includes": "$84,000"
+        }
+      ],
+      "cue": "The approved price carries through to the quote.",
+      "fallback": "Show the approved total and describe the preview. Skip sending the quote."
+    }
+  ]
+}
