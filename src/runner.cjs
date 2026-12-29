@@ -8,7 +8,10 @@ const advice = {
   outcome: ['Check whether the last change landed before repeating it.', 'Stop at the last confirmed action and explain the expected result.'],
   navigation: ['Check the target address, network, VPN and page selectors.', 'Introduce the use case while you switch to a saved walkthrough.']
 }
-class Mismatch extends Error {}
+const {explain} = require('./diagnosis.cjs')
+class Mismatch extends Error {
+  constructor(message,httpStatus) { super(message); this.httpStatus=httpStatus }
+}
 function describe(a) {
   switch (actionType(a)) {
     case 'goto': return 'Open the configured page'
@@ -27,7 +30,7 @@ async function perform(page, a, base, env, timeout) {
   switch (actionType(a)) {
     case 'goto': {
       const response = await page.goto(resolveURL(a.goto, base).href, {waitUntil:'domcontentloaded', timeout})
-      if (response && response.status() >= 400) throw new Mismatch('Page returned HTTP ' + response.status() + '.')
+      if (response && response.status() >= 400) throw new Mismatch('Page returned HTTP ' + response.status() + '.',response.status())
       return
     }
     case 'click': return loc(a.click).click({timeout})
@@ -64,7 +67,7 @@ async function perform(page, a, base, env, timeout) {
         }, {timeout}),
         loc(a.click).click({timeout})
       ])
-      if (response.status() !== a.status) throw new Mismatch('Expected HTTP ' + a.status + ', got HTTP ' + response.status() + '.')
+      if (response.status() !== a.status) throw new Mismatch('Expected HTTP ' + a.status + ', got HTTP ' + response.status() + '.',response.status())
       return
     }
   }
@@ -92,7 +95,7 @@ async function capture(page, plan) {
 }
 function summary(run) {
   const {steps, ...meta} = run
-  return {...meta, steps:steps.map(({image, ...s}) => s)}
+  return {...meta, steps:steps.map(({image, overlay, ...s}) => s)}
 }
 async function rehearse(page, plan, {base=plan.baseURL, env=process.env, progress=()=>{}}={}) {
   validate(plan)
@@ -115,6 +118,7 @@ async function rehearse(page, plan, {base=plan.baseURL, env=process.env, progres
           error.name === 'TimeoutError' ? 'Timed out after ' + timeout + ' ms waiting for this action.' :
           'Browser action failed. Check the selector, navigation and browser session.'
         step.fix = advice[step.kind][0]
+        Object.assign(step,await explain(page,action,step,error,!!plan.session))
         run.failed = i + 1
         for (const later of run.steps.slice(i + 1)) later.status = 'skipped'
         break

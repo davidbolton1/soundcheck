@@ -1,0 +1,124 @@
+{
+  "name": "Cedar & Pine · Check the original order",
+  "baseURL": "https://checkout.davidbolton.dev",
+  "timeout": 12000,
+  "steps": [
+    {
+      "name": "Open the decision",
+      "kind": "navigation",
+      "actions": [
+        {
+          "goto": "/?case=try-again"
+        },
+        {
+          "text": "footer",
+          "includes": "Simulated checkout. No real payments."
+        },
+        {
+          "text": "#story .intro",
+          "includes": "$24"
+        },
+        {
+          "visible": "#story [data-do=safe]"
+        }
+      ],
+      "cue": "The shopper approved one pair. The store still says processing. What does “try again” mean?",
+      "fallback": "Use the saved decision screen. Ask whether the shopper wants an update or another pair."
+    },
+    {
+      "name": "Find the first order",
+      "kind": "outcome",
+      "actions": [
+        {
+          "click": "#story [data-do=safe]"
+        },
+        {
+          "text": "#story .outcome.selected strong",
+          "includes": "$24"
+        },
+        {
+          "text": "#story .outcome.selected small",
+          "includes": "1 pair"
+        },
+        {
+          "text": "#story .intro",
+          "includes": "CP-8472"
+        }
+      ],
+      "cue": "A status check returns one pair for $24. The customer gets a receipt for the original order.",
+      "fallback": "Show the previous receipt if available. Point to order CP-8472 and the $24 total."
+    },
+    {
+      "name": "Trace the UCP checkout",
+      "kind": "integration",
+      "actions": [
+        {
+          "click": "header [data-do=trace]"
+        },
+        {
+          "text": "#sheetTitle",
+          "includes": "Protocol trace"
+        },
+        {
+          "text": "#sheetBody .ids",
+          "includes": "C-014"
+        },
+        {
+          "text": "#sheetBody details[open] pre:first-of-type",
+          "includes": "CP-8472"
+        }
+      ],
+      "cue": "C-014 identifies the checkout. CP-8472 identifies the order that came out of it.",
+      "fallback": "Return to the receipt and explain the two IDs. Skip the event details."
+    },
+    {
+      "name": "Compare the bank timing",
+      "kind": "data",
+      "actions": [
+        {
+          "click": "#sheet [data-do=close]"
+        },
+        {
+          "click": "#story [data-do=receiptTiming]"
+        },
+        {
+          "count": "#tracks .timingRow",
+          "min": 2
+        },
+        {
+          "text": "#tracks .timingRow:first-child strong",
+          "includes": "10.4s"
+        },
+        {
+          "text": "#tracks .timingRow:last-child strong",
+          "includes": "7.05s"
+        }
+      ],
+      "cue": "The later return gets an answer sooner. The bank update landed between two checks.",
+      "fallback": "Draw the bank update at six seconds. Explain how a check just before it can leave the shopper waiting."
+    },
+    {
+      "name": "Return to the same receipt",
+      "kind": "outcome",
+      "actions": [
+        {
+          "click": "#story [data-do=backToReceipt]"
+        },
+        {
+          "text": "#story h1",
+          "includes": "One pair for $24"
+        },
+        {
+          "text": "#story .intro",
+          "includes": "C-014"
+        },
+        {
+          "text": "#story .intro",
+          "includes": "CP-8472"
+        }
+      ],
+      "cue": "The timing changed. The order number and total stayed the same.",
+      "fallback": "Close on the earlier receipt and emphasize one approval, one pair."
+    }
+  ]
+}

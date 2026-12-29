@@ -26,11 +26,13 @@ function resolveURL(value, base) {
   return url
 }
 function validate(plan) {
-  strict(plan, ['name', 'baseURL', 'steps', 'mask', 'timeout', 'capture', 'session', 'freshMinutes'], 'Plan')
+  strict(plan, ['name', 'baseURL', 'steps', 'mask', 'timeout', 'capture', 'session', 'freshMinutes', 'visual', 'visualThreshold'], 'Plan')
   check(str(plan.name) && str(plan.baseURL) && list(plan.steps), 'Supply a name, baseURL and at least one step.')
   const demo = plan.baseURL === '$DEMO'
   const base = demo ? 'http://localhost' : resolveURL(plan.baseURL).href
   if ('session' in plan) check(!demo && /^[A-Za-z0-9_-]{1,64}$/.test(plan.session) && str(plan.session), 'Use a simple session name with an external plan.')
+  if ('visual' in plan) check(typeof plan.visual === 'boolean','visual must be boolean.')
+  if ('visualThreshold' in plan) check(Number.isFinite(plan.visualThreshold) && plan.visualThreshold > 0 && plan.visualThreshold <= 100, 'Use a visualThreshold percentage above 0 and up to 100.')
   if ('mask' in plan) check(Array.isArray(plan.mask) && plan.mask.every(str), 'mask takes a list of selectors.')
   if ('capture' in plan) check(typeof plan.capture === 'boolean', 'capture must be boolean.')
   if ('timeout' in plan) check(Number.isInteger(plan.timeout) && plan.timeout >= 250 && plan.timeout <= 120000, 'Use a timeout of 250–120000 ms.')

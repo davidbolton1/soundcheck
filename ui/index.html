@@ -12,24 +12,39 @@
 <header><div class="frame line">
   <strong class="logo"><svg viewBox="0 0 38 32" width="34" height="31" aria-hidden="true"><path d="M2 14v5m7-11v16M16 3v26m7-19v12m7-15v18m6-12v6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>Soundcheck</strong>
   <small id="mode"></small>
-  <button id="download" hidden>↓ &nbsp; Save report</button>
+  <div id="toolbar" class="line">
+    <select id="plans" aria-label="Choose a demo plan" hidden><option disabled value="">Demos</option></select>
+    <button id="record" hidden><span class="rec" aria-hidden="true"></span> Record demo</button>
+    <button id="download" hidden>Save report</button>
+  </div>
 </div></header>
 <main class="frame">
   <div class="line heading">
     <div class="grow"><div id="eyebrow" class="label"></div><h1 id="title"></h1></div>
     <div id="controls" class="line" hidden>
-      <select id="fault" aria-label="Sample scenario" hidden><option value="none">Healthy demo</option><option value="auth">Rejected login</option><option value="data">Missing renewal</option><option value="integration">Finance outage</option></select>
+      <select id="fault" aria-label="Sample scenario" hidden><option value="none">Healthy demo</option><option value="auth">Rejected login</option><option value="data">Missing renewal</option><option value="integration">Finance outage</option><option value="layout">Layout shift</option></select>
       <button id="scheduleBtn">Schedule</button>
-      <button id="go" class="primary">▶ &nbsp; Rehearse</button>
+      <button id="go" class="primary"><span class="playIcon" aria-hidden="true"></span> Rehearse</button>
     </div>
   </div>
+  <div id="recording" class="line banner" hidden><p class="grow">Recording window open. Use Check to save each step, then Finish to return here.</p><button id="abort">Cancel recording</button></div>
+  <div id="loginHint" class="banner" hidden></div>
+  <div id="calendar" class="line banner" hidden><div class="grow" id="calText"></div><button id="calRefresh">Refresh calendar</button></div>
   <div id="notice" hidden role="alert"></div>
   <div id="scheduled" class="line banner" hidden><span class="grow" id="when"></span><button id="cancel">Cancel</button></div>
   <section class="signal" aria-label="Rehearsal result">
     <div><div class="label" id="verdict" role="status"></div><h2 id="headline"></h2><div class="sub" id="detail"></div></div>
     <div id="wave" aria-hidden="true"></div>
   </section>
+  <div id="strip" class="line" hidden>
+    <div class="line trend"><span class="label" id="trendLabel"></span><div class="line" id="spark"></div></div>
+    <button id="switch" hidden title="Present the saved walkthrough at the selected step">Open backup <kbd>B</kbd></button>
+  </div>
   <div id="rescue" hidden></div>
+  <div id="review" class="banner" hidden>
+    <h3 id="reviewTitle"></h3><p id="reviewInfo"></p>
+    <div class="line"><div id="changes" class="line"></div><button id="approve" hidden>Accept new screens</button></div>
+  </div>
   <div class="grid">
     <section>
       <div class="line sectionHead"><h3>Run of show</h3><span id="tally" class="label"></span></div>
@@ -40,23 +55,88 @@
     <section>
       <div class="line sectionHead"><h3 id="previewTitle">Stage monitor</h3><span id="compare" class="line"></span></div>
       <div id="monitor"></div>
+      <div class="line" id="transport" hidden><button id="replay">Play rehearsal</button>
+        <input type="range" min="1" value="1" id="scrub" aria-label="Rehearsal step"><span class="time" id="position"></span>
+      </div>
       <div id="notes"></div>
     </section>
   </div>
   <section id="history" hidden><h3>Recent rehearsals</h3><div id="runs"></div></section>
   <footer>Soundcheck &nbsp; / &nbsp; Rehearsal notes and images may be sensitive. Review before sharing.</footer>
 </main>
+<template id="poster">
+  <div class="poster">
+    <svg aria-hidden="true" viewBox="0 0 680 420" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x2=".1" y2="1">
+          <stop stop-color="#112640"/><stop offset=".68" stop-color="#578cab"/><stop offset="1" stop-color="#efbc8c"/>
+        </linearGradient>
+        <linearGradient id="ocean" x2="0" y2="1">
+          <stop stop-color="#447693"/><stop offset="1" stop-color="#102335"/>
+        </linearGradient>
+        <radialGradient id="bloom">
+          <stop stop-color="#ffd99a" stop-opacity=".6"/><stop offset="1" stop-color="#fdbe86" stop-opacity="0"/>
+        </radialGradient>
+        <g id="glacier">
+          <path d="M253 293 341 201 383 224 491 112 540 201 579 218 633 291 454 317Z" fill="#e7f8ff"/>
+          <path d="M253 293 341 201 345 258 491 112 454 317Z" fill="#a6d5ed"/>
+          <path d="M491 112 540 201 579 218 633 291 454 317Z" fill="#5e9ec7"/>
+          <path d="M491 112 531 207 454 317Z" fill="#326e9e"/>
+          <path d="M341 201 383 224 345 258Z" fill="#78aed2"/>
+          <path d="M579 218 633 291 527 306Z" fill="#31628a"/>
+          <path d="M454 317 345 258 491 112Z" fill="#d6f1ff" opacity=".28"/>
+          <path d="M491 112 540 201 505 158 465 176Z" fill="#fff5de"/>
+        </g>
+      </defs>
+      <rect width="680" height="420" fill="url(#sky)"/>
+      <circle cx="552" cy="155" r="235" fill="url(#bloom)"/>
+      <circle cx="552" cy="155" r="72" fill="#ffdfa3"/>
+      <path d="M0 230 102 256 215 220 280 243 414 199 572 235 680 184V333H0Z" fill="#476687"/>
+      <path d="M0 216 67 240 133 229 208 265 266 258 356 276 680 218V316H0Z" fill="#294769"/>
+      <path d="M0 254 120 271 254 276 433 287 680 260V365H0Z" fill="#183951"/>
+      <path d="M0 285H680V420H0Z" fill="url(#ocean)"/>
+      <g class="ice"><use href="#glacier"/><use href="#glacier" transform="translate(0 491) scale(1 -.55)" opacity=".34"/></g>
+      <g stroke="#c1e7fa" stroke-width="1.2" opacity=".52" class="ripples">
+        <path d="M62 304h86m-40 6h102m158 16h178m-13 5h80M128 350h142m-51 5h68m67 16h88m-72 6h24M530 384h165M593 295h64M0 331h47"/>
+      </g>
+    </svg>
+    <div class="floeCopy">
+      <div class="label">Floe &nbsp; / &nbsp; Demo brief</div>
+      <strong>From quote<br>to close.</strong>
+      <p>Pacific Labs · $84,000 renewal</p>
+    </div>
+    <span class="label" id="sceneName"></span>
+  </div>
+</template>
+<dialog id="recorder">
+  <form id="recordForm">
+    <div class="label">Guided recording</div><h2>Record a demo</h2>
+    <p>Use a trusted sandbox. Clicks are real and will repeat during rehearsal. Start paused, sign in, then mark each result with Check.</p>
+    <label>Demo name<input id="recName" maxlength="100" required placeholder="Renewal walkthrough"></label>
+    <label>Starting address<input id="recUrl" type="url" maxlength="2048" required placeholder="https://demo.example/deals"></label>
+    <label>Saved login name (optional)<input id="recSession" autocomplete="off" maxlength="64" placeholder="sandbox-seller"></label>
+    <p>Typed values are skipped. Use Add input for a search field. A new login needs a separate sign-in before replay.</p>
+    <p id="recError" role="alert"></p>
+    <div class="line"><button type="button" id="recClose">Cancel</button><button class="primary">Open recorder</button></div>
+  </form>
+</dialog>
+<dialog id="confirm">
+  <h2>Replace the reference?</h2>
+  <p>Only accept these screens after checking each change. Future rehearsals will compare against this run, and its images will become the backup.</p>
+  <div class="line"><button id="keep">Keep original</button><button class="primary" id="accept">Accept changes</button></div>
+</dialog>
 <dialog id="timing">
   <form id="scheduleForm">
     <h2>Before the call</h2>
     <p>Keep this computer awake and Soundcheck running. You can close this tab.</p>
     <label>Meeting time on this device<input id="meeting" type="datetime-local" required></label>
     <label>Rehearse<select id="lead"><option value="5">5 minutes before</option><option value="15" selected>15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label>
+    <details><summary>Rehearse from a calendar</summary><p>Start the desk with a trusted iCalendar file or private HTTPS feed. The desk will recheck matching meetings before each run.</p><code id="calCmd"></code><p>Keep this computer awake. See docs/calendar.md for private feeds.</p></details>
     <p id="warning" role="alert"></p>
     <div class="line"><button type="button" id="dismiss">Cancel</button><button class="primary">Schedule rehearsal</button></div>
   </form>
 </dialog>
-<dialog id="stage"><div class="line"><strong id="stageLabel"></strong><button id="close">Close ✕</button></div>
+<dialog id="stage"><div class="line"><strong id="stageLabel"></strong><div class="line"><button id="expand">Full screen</button><button id="close">Close ✕</button></div></div>
   <img id="slide" alt="">
   <div id="stageNav" class="line"><button id="prev" aria-label="Previous slide">←</button><span id="caption"></span><button id="next" aria-label="Next slide">→</button></div>
 </dialog>

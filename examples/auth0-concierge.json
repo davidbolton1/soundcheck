@@ -1,0 +1,86 @@
+{
+  "name": "Tarn & Timber · Auth0 approval preflight",
+  "baseURL": "http://localhost:3000",
+  "session": "tarn-timber-demo",
+  "capture": false,
+  "timeout": 15000,
+  "steps": [
+    {
+      "name": "Verify the signed-in demo",
+      "kind": "auth",
+      "actions": [
+        {
+          "goto": "/"
+        },
+        {
+          "path": "/"
+        },
+        {
+          "text": "main .top h1",
+          "includes": "Approve A, execute A"
+        },
+        {
+          "visible": "[role=group][aria-label='Approval mode']"
+        }
+      ],
+      "cue": "This shopper signed in before asking the agent for help.",
+      "fallback": "Sign in again with the demo account. If login is unavailable, use the prepared approval comparison."
+    },
+    {
+      "name": "Confirm the starting scene",
+      "kind": "data",
+      "actions": [
+        {
+          "text": ".grid article:first-child .muted",
+          "includes": "Find me warm wool hiking socks"
+        },
+        {
+          "text": ".phone .muted",
+          "includes": "Guardian"
+        },
+        {
+          "text": ".grid article:last-child .muted",
+          "includes": "Placed orders show up here."
+        }
+      ],
+      "cue": "Look at the shopper’s request, the phone and the order record. During the demo we’ll compare all three.",
+      "fallback": "Explain the original request in one sentence. Avoid resetting a shared demo account."
+    },
+    {
+      "name": "Preview an agent-written prompt",
+      "kind": "navigation",
+      "actions": [
+        {
+          "click": ".toggle button:has-text('Agent writes the prompt')"
+        },
+        {
+          "visible": ".toggle button.on.bad"
+        }
+      ],
+      "cue": "In this view, the agent describes what the shopper is being asked to approve.",
+      "fallback": "Keep the existing mode. Explain who supplies the description without running a trip."
+    },
+    {
+      "name": "Leave the server-written mode selected",
+      "kind": "outcome",
+      "actions": [
+        {
+          "click": ".toggle button:has-text('Server writes the prompt')"
+        },
+        {
+          "visible": ".toggle button.on.good"
+        },
+        {
+          "text": ".run:enabled",
+          "includes": "Run the shopping trip"
+        },
+        {
+          "text": ".phone .muted",
+          "includes": "Guardian"
+        }
+      ],
+      "cue": "The server can build the approval from a frozen order. Stop here before the live phone demonstration.",
+      "fallback": "Explain how the server binds the prompt to an order. Skip the live approval if the control is unavailable."
+    }
+  ]
+}

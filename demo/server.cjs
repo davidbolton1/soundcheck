@@ -97,7 +97,7 @@ function quote(ready = false) {
 }
 
 async function startDemo(fault = 'none') {
-  if (!['none','auth','data','integration'].includes(fault)) throw Error('Unknown demo fault')
+  if (!['none','auth','data','integration','layout'].includes(fault)) throw Error('Unknown demo fault')
   const sessions = new Map()
   const server = http.createServer(async (req, res) => {
     const send = (status, body, headers = {}) => {
@@ -128,7 +128,7 @@ async function startDemo(fault = 'none') {
       if (route === 'GET /deals') return send(200, page(fault === 'data'
         ? '<h2>No renewals</h2><p>Sync your deals to start quoting.</p>'
         : '<p class="kicker">My deals / 01</p><h2>Renewals</h2><div class="row">Pacific Labs <b>Q-1084</b></div><button id="deal" onclick="location.href=\'/quote\'">Open draft →</button>', true))
-      if (route === 'GET /quote' && fault !== 'data') return send(200, quote())
+      if (route === 'GET /quote' && fault !== 'data') return send(200, fault === 'layout' ? quote().replace('</style>','main{grid-template-columns:24% 76%}aside{background:#ffd1ac}article{padding:28px}</style>') : quote())
       if (route === 'POST /api/review' && fault !== 'data') {
         session.approved = fault !== 'integration'
         return send(session.approved ? 200 : 503, JSON.stringify(session), {'Content-Type':'application/json'})

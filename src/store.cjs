@@ -45,20 +45,51 @@ function storage(plan, root=path.resolve('.soundcheck')) {
     if (run.status === 'passed' && run.steps.every(s => s.image)) return run
     return load(run.backupId)
   }
-  function save(run) {
-    const id = Date.now() + '-' + randomUUID()
-    run.id = id
-    const last = load(ids()[0])
-    const backup = last && backupFor(last)
-    if (backup && (run.failed || run.steps.some(s => !s.image))) run.backupId = backup.id
+  const anchor = path.join(dir,'reference.txt')
+  function reference() {
+    if (plan.capture===false || plan.visual===false) return null
+    if (fs.existsSync(anchor)) {
+      const saved = load(fs.readFileSync(anchor,'utf8'))
+      if (saved) return saved
+    }
+    return backupFor(load(ids()[0]))
+  }
+  function persist(run) {
+    const {id} = run
     const previous = backupFor(run)
     const html = documentFor({mode:'offline',run,backup:previous === run ? null : previous})
     writePrivate(file(id,'html'), html)
     writePrivate(file(id,'summary.json'), JSON.stringify(summary(run),null,2))
     writePrivate(file(id),JSON.stringify(run))
+  }
+  function approve(id) {
+    const run = load(id)
+    if (!run || id!==ids()[0] || run.status!=='review' || run.visualIncomplete ||
+        run.steps.some(s => !s.image || s.status!=='passed') || run.referenceId!==reference()?.id) return false
+    run.status='passed'
+    run.approvedAt=new Date().toISOString()
+    delete run.backupId
+    persist(run)
+    writePrivate(anchor,id)
+    return true
+  }
+  function save(run) {
+    const id = Date.now() + '-' + randomUUID()
+    run.id = id
+    const last = load(ids()[0])
+    const backup = last && backupFor(last)
+    if (run.status==='review' && run.referenceId) run.backupId=run.referenceId
+    else if (backup && (run.failed || run.steps.some(s=>!s.image))) run.backupId=backup.id
+    const initial = reference()
+    persist(run)
+    if (!fs.existsSync(anchor) && plan.visual!==false && plan.capture!==false) {
+      const ready=initial || backupFor(run)
+      if (ready) writePrivate(anchor,ready.id)
+    }
     // Keep the last ten reports and the success they still rely on.
     const all = ids()
     const pinned = new Set(all.slice(0,10).map(n => load(n)?.backupId))
+    if (fs.existsSync(anchor)) pinned.add(fs.readFileSync(anchor,'utf8'))
     for (const old of all.slice(10)) {
       if (!pinned.has(old)) for (const ext of ['json','summary.json','html']) fs.rmSync(file(old,ext),{force:true})
     }
@@ -70,6 +101,9 @@ function storage(plan, root=path.resolve('.soundcheck')) {
       return {id,name,finished,status,ms,failed,fault}
     })
   }
-  return {dir, save, load, history, backupFor, file, session, epoch}
+  function hasReference() {
+    return fs.existsSync(anchor) || !!(plan.baseURL==='$DEMO' && history().some(item=>item.status==='passed'))
+  }
+  return {dir, reference, hasReference, approve, save, load, history, backupFor, file, session, epoch}
 }
 module.exports = {storage, documentFor, writePrivate}

@@ -4,6 +4,7 @@ const {chromium} = require('playwright')
 const fs = require('node:fs')
 const readline = require('node:readline/promises')
 const {startDemo} = require('../demo/server.cjs')
+const {inspectVisuals} = require('./visual.cjs')
 const {rehearse} = require('./runner.cjs')
 const {writePrivate} = require('./store.cjs')
 const {resolveURL} = require('./plan.cjs')
@@ -37,6 +38,7 @@ async function login(plan, store) {
 }
 async function launch(plan, store, {fault='none', headed=false, progress}={}) {
   if (fault !== 'none' && plan.baseURL !== '$DEMO') throw Error('Failure drills only work with the sample.')
+  if (fault==='layout' && !store.reference()) throw Error('Run the healthy demo first to save a visual reference.')
   const storageState = stateFor(plan,store)
   const demo = plan.baseURL === '$DEMO' ? await startDemo(fault) : null
   let browser
@@ -46,6 +48,7 @@ async function launch(plan, store, {fault='none', headed=false, progress}={}) {
     const page = await context.newPage()
     const run = await rehearse(page,plan,{base:demo?.url || plan.baseURL,progress})
     if (demo) run.fault = fault
+    await inspectVisuals(browser,run,store.reference(),plan)
     const files = store.save(run)
     return {run,files}
   } finally {

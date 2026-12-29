@@ -12,6 +12,7 @@ Use Node 22 or newer. Install dependencies with `npm ci`, then Chromium with `np
 | `npm run demo -- --fault auth` | Seller login, HTTP 401 | 1 |
 | `npm run demo -- --fault data` | Missing renewal | 1 |
 | `npm run demo -- --fault integration` | Finance decision, HTTP 503 | 1 |
+| `npm run demo -- --fault layout` | Steps three and four change after an initial clean run | 3 |
 
 Use `npm start` for the local desk. Run the healthy scenario, then the outage. Compare images, save the report and open it in a disconnected browser. Check the presentation controls at phone width. The last slide should show the approved total. Presenter notes should stay outside the slide viewer.
 
