@@ -1,0 +1,10 @@
+node_modules/
+.soundcheck/
+.env
+.env.*
+!.env.example
+*.local.json
+*.auth.json
+playwright-report/
+test-results/
+.DS_Store
